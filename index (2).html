@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GramGenies – Les 1ers Agents Instagram IA Auto-Apprenants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C8A84B;--gold-b:#F2D06B;--gold-d:#7A6128;
+  --black:#060606;--dark:#0D0D0D;--card:#131313;--card2:#1A1A1A;
+  --border:rgba(200,168,75,.2);--border2:rgba(255,255,255,.07);
+  --white:#FFFFFF;--off:#F0EBE0;--body:#D8D2C8;--muted:rgba(216,210,200,.5);
+  --green:#2ECC78;--red:#E84040;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--off);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.025;pointer-events:none;z-index:9999}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(6,6,6,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.14em;background:linear-gradient(135deg,var(--gold-b),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--black);background:linear-gradient(135deg,var(--gold-b),var(--gold));padding:9px 22px;text-decoration:none;transition:opacity .2s,transform .2s;white-space:nowrap}
+.nav-cta:hover{opacity:.88;transform:translateY(-1px)}
+
+/* ── LAYOUT ── */
+.wrap{max-width:960px;margin:0 auto;padding:0 32px}
+.wrap-wide{max-width:1200px;margin:0 auto;padding:0 32px}
+section{padding:112px 0;position:relative}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+
+/* ── SECTION HEADER ── */
+.sh{margin-bottom:60px}
+.sh-center{text-align:center}
+.sh-center .sh-body{margin:0 auto}
+.sh-center .sh-label{justify-content:center}
+.sh-label{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.sh-label::before,.sh-label::after{content:'';display:block;height:1px;width:26px;background:var(--gold);opacity:.45}
+.sh-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,6vw,86px);line-height:.93;color:var(--white);margin-bottom:22px}
+.sh-h em{font-style:normal;color:var(--gold-b)}
+.sh-body{font-size:18px;color:var(--body);max-width:580px;line-height:1.78;font-weight:300}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.btn-gold{color:var(--black);background:linear-gradient(135deg,#F5D060 0%,#C8A84B 50%,#9A7C2E 100%);padding:18px 52px;box-shadow:0 0 0 1px rgba(200,168,75,.3),0 8px 32px rgba(0,0,0,.45),0 0 56px rgba(200,168,75,.18)}
+.btn-gold::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transition:left .5s}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(200,168,75,.55),0 16px 48px rgba(0,0,0,.5),0 0 88px rgba(200,168,75,.32)}
+.btn-gold:hover::after{left:160%}
+.btn-gold .arr{transition:transform .2s}
+.btn-gold:hover .arr{transform:translateX(5px)}
+.btn-ghost{color:var(--off);border:1px solid rgba(240,235,224,.18);padding:16px 36px;font-size:12px}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-b)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:140px 24px 100px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(200,168,75,.13) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 72% 62% at 50% 50%,black 15%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 72% 62% at 50% 50%,black 15%,transparent 75%);pointer-events:none}
+.hero-orb1{position:absolute;width:1100px;height:1100px;background:radial-gradient(circle,rgba(200,168,75,.13) 0%,transparent 60%);top:50%;left:50%;transform:translate(-50%,-58%);pointer-events:none}
+.hero-orb2{position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(232,64,64,.07) 0%,transparent 70%);bottom:-80px;right:-80px;pointer-events:none}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,168,75,.1);border:1px solid rgba(200,168,75,.28);padding:8px 20px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-b);margin-bottom:40px;opacity:0;animation:up .7s .1s forwards}
+.hero-badge::before{content:'✦';font-size:9px;opacity:.7}
+.hero-eyebrow{font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:22px;opacity:0;animation:up .7s .2s forwards}
+.hero-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,11.5vw,148px);line-height:.88;letter-spacing:.01em;margin-bottom:8px;opacity:0;animation:up .8s .3s forwards}
+.hero-h1 .l1{display:block;color:var(--white)}
+.hero-h1 .l2{display:block;background:linear-gradient(95deg,#FFF5C8 0%,#F2D06B 30%,#C8A84B 65%,#7A6128 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 44px rgba(200,168,75,.38))}
+.hero-tagline{font-size:clamp(17px,2.2vw,23px);color:var(--body);max-width:680px;line-height:1.68;margin:34px auto 56px;font-weight:300;opacity:0;animation:up .8s .42s forwards}
+.hero-tagline strong{font-weight:700;color:var(--white)}
+.hero-checks{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;margin-bottom:56px;opacity:0;animation:up .8s .52s forwards}
+.hcheck{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--off)}
+.dot{width:22px;height:22px;border-radius:50%;background:rgba(46,204,120,.12);border:1px solid rgba(46,204,120,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;color:var(--green);font-weight:700}
+.hero-ctas{display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;animation:up .8s .62s forwards}
+.hero-trust{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:24px;opacity:0;animation:up .8s .72s forwards}
+.trust-item{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.trust-sep{color:rgba(200,168,75,.2);font-size:16px}
+
+/* ── MARQUEE ── */
+.marquee-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--dark);padding:14px 0}
+.marquee-track{display:flex;gap:56px;white-space:nowrap;animation:marquee 22s linear infinite}
+.marquee-item{font-family:'Bebas Neue',sans-serif;font-size:17px;color:rgba(200,168,75,.4);letter-spacing:.12em;display:flex;align-items:center;gap:56px;flex-shrink:0}
+.marquee-item::after{content:'◆';font-size:9px;color:rgba(200,168,75,.2)}
+
+/* ── VSL ── */
+.vsl-section{background:var(--dark);padding:100px 0}
+.vsl-frame{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border:1px solid var(--border);box-shadow:0 0 80px rgba(200,168,75,.12),0 32px 80px rgba(0,0,0,.65);background:#000}
+.vsl-frame::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold-b),var(--gold),transparent);z-index:2}
+.vsl-cta-row{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:44px;text-align:center}
+.vsl-note{font-size:13px;color:var(--gold);letter-spacing:.07em}
+
+/* ── STATS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);margin-top:72px}
+.stat-card{padding:44px 28px;text-align:center;background:var(--card);border-right:1px solid var(--border);transition:background .3s}
+.stat-card:last-child{border-right:none}
+.stat-card:hover{background:var(--card2)}
+.stat-val{font-family:'Bebas Neue',sans-serif;font-size:62px;line-height:1;background:linear-gradient(135deg,var(--gold-b),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 24px rgba(200,168,75,.28));margin-bottom:12px}
+.stat-label{font-size:14px;color:var(--body);line-height:1.4}
+.stat-src{font-size:11px;color:var(--gold-d);margin-top:6px}
+
+/* ── PROBLEM ── */
+.prob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);border:1px solid var(--border2);margin-top:64px}
+.prob-item{background:var(--card);padding:40px 32px;display:flex;flex-direction:column;gap:16px;transition:background .3s}
+.prob-item:hover{background:var(--card2)}
+.prob-x{width:38px;height:38px;border-radius:50%;background:rgba(232,64,64,.09);border:1px solid rgba(232,64,64,.22);display:flex;align-items:center;justify-content:center;color:var(--red);font-size:16px;font-weight:900;flex-shrink:0}
+.prob-title{font-weight:700;font-size:16px;color:var(--white)}
+.prob-body{font-size:14px;color:var(--body);line-height:1.72}
+
+/* ── SOLUTION ── */
+.sol-box{background:var(--card);border:1px solid var(--border);padding:80px 72px;position:relative;overflow:hidden}
+.sol-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold-b),var(--gold),transparent)}
+.sol-glow{position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(200,168,75,.08) 0%,transparent 65%);top:50%;right:-200px;transform:translateY(-50%);pointer-events:none}
+.sol-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1}
+.sol-feats{display:flex;flex-direction:column;gap:24px}
+.sol-feat{display:flex;align-items:flex-start;gap:16px}
+.sol-feat-icon{width:44px;height:44px;border-radius:6px;background:rgba(200,168,75,.1);border:1px solid rgba(200,168,75,.22);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.sol-feat-title{font-weight:700;font-size:16px;color:var(--white);margin-bottom:6px}
+.sol-feat-body{font-size:14px;color:var(--body);line-height:1.72}
+
+/* ── GENIES ── */
+.genies-header{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:64px}
+.genies-stats{display:flex;flex-direction:column;gap:10px}
+.genie-stat{display:flex;align-items:center;gap:20px;padding:18px 22px;background:var(--card);border:1px solid var(--border2);border-left:3px solid rgba(200,168,75,.3);transition:border-left-color .25s}
+.genie-stat:hover{border-left-color:var(--gold)}
+.genie-stat-num{font-family:'Bebas Neue',sans-serif;font-size:42px;line-height:1;background:linear-gradient(135deg,var(--gold-b),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.genie-stat-label{font-size:13px;color:var(--body)}
+.genies-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.genie-card{background:var(--card);padding:48px 36px;position:relative;overflow:hidden;transition:background .35s}
+.genie-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold-b),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.genie-card:hover{background:var(--card2)}
+.genie-card:hover::before{transform:scaleX(1)}
+.gc-num{position:absolute;top:-8px;right:18px;font-family:'Bebas Neue',sans-serif;font-size:110px;color:rgba(200,168,75,.05);line-height:1;pointer-events:none;user-select:none}
+.gc-tag{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);margin-bottom:22px}
+.gc-icon{font-size:36px;margin-bottom:18px;display:block}
+.gc-name{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--white);margin-bottom:14px;line-height:1.1;letter-spacing:.02em}
+.gc-desc{font-size:14px;color:var(--body);line-height:1.72}
+.gc-points{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.gc-point{font-size:13px;color:var(--body);display:flex;align-items:flex-start;gap:10px}
+.gc-point::before{content:'›';color:var(--gold);font-size:18px;line-height:1.1;flex-shrink:0}
+
+/* ── HIW ── */
+.hiw-steps{display:flex;flex-direction:column;margin-top:64px}
+.hiw-step{display:grid;grid-template-columns:96px 1fr;border-bottom:1px solid var(--border2);position:relative}
+.hiw-step:last-child{border-bottom:none}
+.hiw-step-line{position:absolute;left:47px;top:76px;bottom:-1px;width:2px;background:linear-gradient(to bottom,rgba(200,168,75,.22),transparent);pointer-events:none}
+.hiw-step:last-child .hiw-step-line{display:none}
+.hiw-left{padding:52px 0;display:flex;justify-content:center}
+.hiw-num{width:50px;height:50px;border-radius:50%;border:2px solid var(--gold);background:var(--dark);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold);position:relative;z-index:1;box-shadow:0 0 28px rgba(200,168,75,.2)}
+.hiw-right{padding:48px 0 48px 56px;border-left:1px solid var(--border2)}
+.hiw-tag{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.hiw-title{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--white);margin-bottom:16px;letter-spacing:.02em}
+.hiw-body{font-size:15px;color:var(--body);line-height:1.8;margin-bottom:20px}
+.hiw-bullets{display:flex;flex-direction:column;gap:10px}
+.hiw-bullet{font-size:14px;color:var(--body);display:flex;align-items:flex-start;gap:10px}
+.hiw-bullet::before{content:'▶';font-size:9px;color:var(--gold);margin-top:5px;flex-shrink:0}
+.hiw-badge{display:inline-block;margin-top:22px;padding:8px 18px;font-size:12px;color:var(--gold-b);background:rgba(200,168,75,.08);border:1px solid rgba(200,168,75,.2)}
+
+/* ── CONTENT TYPES ── */
+.ct-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:60px}
+.ct-item{background:var(--card);border:1px solid var(--border2);padding:28px 18px;text-align:center;transition:all .25s}
+.ct-item:hover{background:var(--card2);border-color:rgba(200,168,75,.28);transform:translateY(-5px)}
+.ct-emoji{font-size:28px;margin-bottom:12px;display:block}
+.ct-name{font-size:13px;font-weight:700;color:var(--white)}
+
+/* ── STORIES ── */
+.stories-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.stories-big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.story{background:var(--card);border:1px solid var(--border2);padding:28px 24px;transition:all .25s}
+.story:hover{border-color:rgba(200,168,75,.22);transform:translateY(-3px)}
+.story-amount{font-family:'Bebas Neue',sans-serif;font-size:38px;line-height:1;margin-bottom:4px;background:linear-gradient(135deg,var(--gold-b),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.story-period{font-size:11px;color:var(--gold-d);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+.story-desc{font-size:13px;color:var(--body);line-height:1.65}
+.story-tag{display:inline-block;margin-top:12px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;background:rgba(200,168,75,.08);border:1px solid rgba(200,168,75,.18);color:var(--gold)}
+.story-big{background:var(--card);border:1px solid var(--border2);padding:40px 36px;position:relative;overflow:hidden;transition:all .25s}
+.story-big:hover{border-color:rgba(200,168,75,.22)}
+.story-big::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-b),transparent)}
+.story-big-amount{font-family:'Bebas Neue',sans-serif;font-size:56px;line-height:1;margin-bottom:8px;background:linear-gradient(135deg,var(--gold-b),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.story-big-label{font-size:13px;color:var(--muted);font-style:italic;margin-bottom:16px}
+.story-big-desc{font-size:14px;color:var(--body);line-height:1.7}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:64px}
+.testi{background:var(--card);border:1px solid var(--border2);padding:40px 36px;position:relative;transition:all .25s}
+.testi:hover{border-color:rgba(200,168,75,.22);transform:translateY(-5px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.testi-feat{grid-column:span 3;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.testi-open{position:absolute;top:20px;right:24px;font-size:72px;color:rgba(200,168,75,.08);line-height:1;font-style:italic;font-family:serif;user-select:none}
+.testi-stars{color:var(--gold);font-size:12px;letter-spacing:3px;margin-bottom:18px}
+.testi-quote{font-size:15px;color:var(--body);line-height:1.8;font-style:italic;margin-bottom:24px}
+.testi-feat .testi-quote{font-size:19px;color:var(--off);line-height:1.65}
+.testi-author{font-weight:700;font-size:14px;color:var(--white)}
+.testi-role{font-size:12px;color:var(--muted);margin-top:3px}
+
+/* ── VS TABLE ── */
+.vs-box{border:1px solid var(--border);overflow:hidden;margin-top:64px}
+.vs-head{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--card2)}
+.vs-head-cell{padding:18px 28px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-right:1px solid var(--border2)}
+.vs-head-cell:last-child{border-right:none;color:var(--gold-b)}
+.vs-row{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--border2)}
+.vs-row:hover{background:rgba(200,168,75,.02)}
+.vs-cell{padding:16px 28px;font-size:14px;border-right:1px solid var(--border2);display:flex;align-items:center;gap:8px;color:var(--body)}
+.vs-cell:last-child{border-right:none;color:var(--off)}
+.vs-cell:first-child{color:var(--white);font-weight:600}
+.vs-no{color:rgba(232,64,64,.75);font-weight:700}
+.vs-yes{color:var(--green);font-weight:700}
+
+/* ── OPPORTUNITY ── */
+.opp-split{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.opp-jobs{display:flex;flex-direction:column;gap:8px;margin-top:36px}
+.opp-job{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--card);border:1px solid var(--border2);border-left:3px solid rgba(200,168,75,.3);transition:border-left-color .22s}
+.opp-job:hover{border-left-color:var(--gold)}
+.opp-job-q{font-size:13px;color:var(--body);font-style:italic}
+.opp-job-n{font-family:'Bebas Neue',sans-serif;font-size:28px;background:linear-gradient(135deg,var(--gold-b),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.opp-cases{display:flex;flex-direction:column;gap:14px}
+.opp-case{background:var(--card);border:1px solid var(--border2);padding:28px;display:flex;align-items:flex-start;gap:16px;transition:all .22s}
+.opp-case:hover{background:var(--card2);border-color:rgba(200,168,75,.2)}
+.opp-case-icon{font-size:26px;flex-shrink:0;margin-top:2px}
+.opp-case-title{font-weight:700;font-size:16px;color:var(--white);margin-bottom:6px}
+.opp-case-body{font-size:14px;color:var(--body);line-height:1.65}
+.opp-case-earn{font-family:'Bebas Neue',sans-serif;font-size:22px;background:linear-gradient(135deg,var(--gold-b),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-top:8px}
+
+/* ── RIGHTS ── */
+.rights-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.rights-models{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.rights-model{padding:24px 28px;background:rgba(200,168,75,.05);border:1px solid rgba(200,168,75,.16);display:flex;align-items:flex-start;gap:16px;transition:border-color .22s}
+.rights-model:hover{border-color:rgba(200,168,75,.35)}
+.rights-model-icon{font-size:22px;flex-shrink:0}
+.rights-model-title{font-weight:700;font-size:15px;color:var(--white);margin-bottom:4px}
+.rights-model-body{font-size:13px;color:var(--body);line-height:1.65}
+.rights-model-earn{font-family:'Bebas Neue',sans-serif;font-size:22px;background:linear-gradient(135deg,var(--gold-b),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-top:6px}
+.rights-visual{background:var(--card);border:1px solid var(--border);padding:56px;text-align:center;position:relative;overflow:hidden}
+.rights-visual::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold-b),transparent)}
+.rights-big{font-family:'Bebas Neue',sans-serif;font-size:110px;line-height:1;margin-bottom:8px;background:linear-gradient(180deg,var(--gold-b),var(--gold-d));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.rights-sub{font-size:15px;color:var(--muted)}
+.rights-note{font-size:15px;color:var(--body);line-height:1.78;margin-top:28px}
+
+/* ── FAQ ── */
+.faq-list{display:flex;flex-direction:column;gap:1px;background:var(--border2);border:1px solid var(--border2);margin-top:64px}
+.faq-item{background:var(--card)}
+.faq-q{width:100%;background:none;border:none;padding:28px 36px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;font-family:'DM Sans',sans-serif;font-size:17px;font-weight:700;color:var(--white);transition:color .2s}
+.faq-q:hover{color:var(--gold-b)}
+.faq-icon{width:30px;height:30px;border-radius:50%;border:1px solid rgba(200,168,75,.28);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:20px;font-weight:300;flex-shrink:0;transition:transform .3s,background .3s}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:rgba(200,168,75,.12)}
+.faq-a{max-height:0;overflow:hidden;padding:0 36px;font-size:15px;color:var(--body);line-height:1.8;transition:max-height .4s ease,padding .3s}
+.faq-item.open .faq-a{max-height:400px;padding:0 36px 28px}
+
+/* ── PRICING ── */
+#pricing{text-align:center;padding:120px 0}
+.pricing-box{max-width:600px;margin:0 auto;background:var(--card);border:1px solid var(--border);position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(200,168,75,.05),0 0 120px rgba(200,168,75,.1),0 60px 120px rgba(0,0,0,.7)}
+.pricing-box::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,#FFF5C8,var(--gold-b),var(--gold),var(--gold-b),transparent)}
+.pricing-glow{position:absolute;width:100%;height:300px;background:radial-gradient(ellipse at 50% 0%,rgba(200,168,75,.12) 0%,transparent 70%);top:0;pointer-events:none}
+.pricing-inner{padding:64px 56px;position:relative;z-index:1}
+.pricing-badge{display:inline-block;background:rgba(232,64,64,.12);border:1px solid rgba(232,64,64,.3);color:#F08080;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:7px 18px;margin-bottom:28px}
+.pricing-was{font-size:15px;color:var(--muted);text-decoration:line-through;margin-bottom:6px}
+.pricing-amount{font-family:'Bebas Neue',sans-serif;font-size:120px;line-height:1;background:linear-gradient(135deg,#FFF5C8,var(--gold-b),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 40px rgba(200,168,75,.35));margin-bottom:4px}
+.pricing-once{font-size:13px;color:var(--muted);margin-bottom:52px;letter-spacing:.06em;text-transform:uppercase}
+.pricing-list{text-align:left;margin-bottom:48px;display:flex;flex-direction:column}
+.pl-item{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border2);font-size:15px;color:var(--off)}
+.pl-item:last-child{border-bottom:none}
+.pl-check{width:24px;height:24px;border-radius:50%;background:rgba(46,204,120,.12);border:1px solid rgba(46,204,120,.3);display:flex;align-items:center;justify-content:center;color:var(--green);font-size:12px;font-weight:700;flex-shrink:0}
+.pricing-security{font-size:12px;color:var(--muted);margin-top:18px}
+
+/* ── FINAL CTA ── */
+.final-cta{text-align:center;padding:128px 24px;background:linear-gradient(180deg,var(--black) 0%,#0A0800 100%);position:relative;overflow:hidden}
+.final-cta::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(200,168,75,.13) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 65% 65% at 50% 50%,black 10%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 65% 65% at 50% 50%,black 10%,transparent 75%);pointer-events:none}
+.final-cta-orb{position:absolute;width:900px;height:900px;background:radial-gradient(circle,rgba(200,168,75,.12) 0%,transparent 60%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.final-cta-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,9vw,112px);line-height:.9;color:var(--white);margin-bottom:26px;position:relative}
+.final-cta-title em{font-style:normal;color:var(--gold-b)}
+.final-cta-sub{font-size:19px;color:var(--body);max-width:540px;margin:0 auto 56px;line-height:1.75;position:relative}
+
+/* ── FOOTER ── */
+footer{background:var(--black);border-top:1px solid var(--border2);padding:56px 0;text-align:center}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.14em;background:linear-gradient(135deg,var(--gold-b),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:18px;display:block}
+.footer-links{display:flex;justify-content:center;gap:28px;margin-bottom:22px;flex-wrap:wrap}
+.footer-link{font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s}
+.footer-link:hover{color:var(--off)}
+.footer-copy{font-size:12px;color:rgba(216,210,200,.28);line-height:1.9}
+
+/* ── STICKY ── */
+#sticky{position:fixed;bottom:0;left:0;right:0;z-index:500;background:rgba(6,6,6,.95);backdrop-filter:blur(16px);border-top:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;transform:translateY(100%);transition:transform .4s}
+#sticky.show{transform:none}
+.sticky-left{font-size:13px;color:var(--muted)}
+.sticky-left strong{color:var(--white);font-size:15px;display:block;margin-bottom:1px}
+.sticky-btn{display:inline-flex;align-items:center;gap:8px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--black);background:linear-gradient(135deg,var(--gold-b),var(--gold));padding:12px 28px;text-decoration:none;white-space:nowrap;transition:box-shadow .2s}
+.sticky-btn:hover{box-shadow:0 0 40px rgba(200,168,75,.4)}
+
+/* ── REVEAL ── */
+.r{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.r.in{opacity:1;transform:none}
+.r2{opacity:0;transform:translateY(26px);transition:opacity .7s .12s ease,transform .7s .12s ease}
+.r2.in{opacity:1;transform:none}
+.r3{opacity:0;transform:translateY(26px);transition:opacity .7s .22s ease,transform .7s .22s ease}
+.r3.in{opacity:1;transform:none}
+
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .sol-grid,.opp-split,.rights-grid,.testi-feat{grid-template-columns:1fr;gap:48px}
+  .testi-feat{grid-column:auto}
+  .stories-big{grid-template-columns:1fr 1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-card:nth-child(2){border-right:none}
+  .stat-card:nth-child(3){border-top:1px solid var(--border)}
+  .stat-card:nth-child(4){border-top:1px solid var(--border);border-right:none}
+}
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nav-logo{font-size:20px}
+  section{padding:72px 0}
+  .wrap,.wrap-wide{padding:0 20px}
+  .prob-grid,.genies-grid{grid-template-columns:1fr}
+  .genies-header{grid-template-columns:1fr;gap:32px}
+  .stories-grid{grid-template-columns:repeat(2,1fr)}
+  .stories-big{grid-template-columns:1fr}
+  .testi-grid{grid-template-columns:1fr}
+  .ct-grid{grid-template-columns:repeat(2,1fr)}
+  .hiw-step{grid-template-columns:60px 1fr}
+  .hiw-step-line{left:29px}
+  .hiw-right{padding:40px 0 40px 32px}
+  .sol-box{padding:48px 28px}
+  .pricing-inner{padding:44px 28px}
+  .pricing-amount{font-size:88px}
+  #sticky{flex-direction:column;align-items:stretch;text-align:center;padding:16px 20px}
+  .sticky-btn{justify-content:center}
+  .btn-gold{padding:16px 36px;font-size:12px;width:100%;justify-content:center}
+  .btn-ghost{width:100%;justify-content:center}
+  .hero-ctas{width:100%;padding:0 20px}
+  .vs-box{overflow-x:auto}
+  .sol-glow{display:none}
+  .rights-visual{padding:40px 28px}
+  .rights-big{font-size:80px}
+  .faq-q{padding:22px 24px;font-size:15px}
+  .faq-a{padding:0 24px}
+  .faq-item.open .faq-a{padding:0 24px 24px}
+}
+@media(max-width:480px){
+  .hero-h1{font-size:clamp(52px,15vw,80px)}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stories-grid{grid-template-columns:1fr}
+  .ct-grid{grid-template-columns:repeat(2,1fr)}
+  .vs-head-cell,.vs-cell{padding:12px 14px;font-size:12px}
+  .opp-split{grid-template-columns:1fr}
+  .pricing-inner{padding:36px 22px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">GramGenies</div>
+  <a href="https://www.lesgrowthhackers.com/gramgenies-bc" class="nav-cta">Accès immédiat →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb1"></div>
+  <div class="hero-orb2"></div>
+
+  <div class="hero-badge">Approuvé par Meta · Conforme aux CGU Instagram</div>
+  <div class="hero-eyebrow">La prochaine évolution du marketing Instagram est là</div>
+
+  <div class="hero-h1">
+    <span class="l1">Ton Instagram</span>
+    <span class="l2">Croît Seul.</span>
+  </div>
+
+  <div class="hero-tagline">
+    GramGenies est la première suite de <strong>6 agents IA auto-apprenants</strong> qui étudient ton business, créent ton contenu, attirent tes abonnés et vendent à ta place — <strong>24h/24, 7j/7, sans toi.</strong>
+  </div>
+
+  <div class="hero-checks">
+    <div class="hcheck"><div class="dot">✓</div>Apprend ta marque, ta niche, ta voix</div>
+    <div class="hcheck"><div class="dot">✓</div>Génère tes Reels, posts et carrousels</div>
+    <div class="hcheck"><div class="dot">✓</div>Répond à tes DMs et convertit en ventes</div>
+    <div class="hcheck"><div class="dot">✓</div>Zéro bot · Zéro shadowban · 100% Meta</div>
+  </div>
+
+  <div class="hero-ctas">
+    <a href="https://www.lesgrowthhackers.com/gramgenies-bc" class="btn btn-gold">Activer mes 6 Génies IA — 19€ <span class="arr">→</span></a>
+    <a href="#genies" class="btn btn-ghost">Découvrir les 6 Génies ↓</a>
+  </div>
+
+  <div class="hero-trust">
+    <div class="trust-item">🔒 Paiement sécurisé</div>
+    <div class="trust-sep">·</div>
+    <div class="trust-item">⚡ Paiement unique · Accès à vie</div>
+    <div class="trust-sep">·</div>
+    <div class="trust-item">🎯 Droits commerciaux inclus</div>
+    <div class="trust-sep">·</div>
+    <div class="trust-item">✅ Zéro frais mensuel</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">GÉNIE DM</div><div class="marquee-item">GÉNIE AUTO-ABONNÉS</div>
+    <div class="marquee-item">GÉNIE REELS VIRAUX</div><div class="marquee-item">GÉNIE PLANIFICATEUR</div>
+    <div class="marquee-item">GÉNIE TENDANCES</div><div class="marquee-item">30+ GÉNIES CLÉ EN MAIN</div>
+    <div class="marquee-item">DROITS COMMERCIAUX</div><div class="marquee-item">APPROUVÉ PAR META</div>
+    <div class="marquee-item">GÉNIE DM</div><div class="marquee-item">GÉNIE AUTO-ABONNÉS</div>
+    <div class="marquee-item">GÉNIE REELS VIRAUX</div><div class="marquee-item">GÉNIE PLANIFICATEUR</div>
+    <div class="marquee-item">GÉNIE TENDANCES</div><div class="marquee-item">30+ GÉNIES CLÉ EN MAIN</div>
+    <div class="marquee-item">DROITS COMMERCIAUX</div><div class="marquee-item">APPROUVÉ PAR META</div>
+  </div>
+</div>
+
+<!-- VIDEO VSL -->
+<section class="vsl-section">
+  <div class="wrap">
+    <div class="sh sh-center r">
+      <div class="sh-label">Vois-le en action</div>
+      <div class="sh-h">En 5 minutes, tu comprends<br>pourquoi <em>rien ne ressemble</em> à ça</div>
+      <div class="sh-body">Avant d'aller plus loin, regarde cette démo. Tu vas voir exactement comment les Génies apprennent ton business et font le travail à ta place.</div>
+    </div>
+    <div class="r" style="margin-top:48px">
+      <div class="vsl-frame">
+        <div id="yt-facade" onclick="loadYT()" style="position:absolute;top:0;left:0;width:100%;height:100%;cursor:pointer;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden">
+          <img src="https://i.ytimg.com/vi/Gm_2HI0Ouls/maxresdefault.jpg" style="width:100%;height:100%;object-fit:cover;opacity:.6" alt="GramGenies démo">
+          <div style="position:absolute;width:80px;height:80px;border-radius:50%;background:rgba(200,168,75,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 0 50px rgba(200,168,75,.6)">
+            <div style="width:0;height:0;border-top:18px solid transparent;border-bottom:18px solid transparent;border-left:28px solid #060606;margin-left:6px"></div>
+          </div>
+        </div>
+        <iframe id="yt-frame" style="display:none;position:absolute;top:0;left:0;width:100%;height:100%;border:none" src="" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="vsl-cta-row">
+        <a href="https://www.lesgrowthhackers.com/gramgenies-bc" class="btn btn-gold">Je veux accéder à GramGenies — 19€ <span class="arr">→</span></a>
+        <div class="vsl-note">⏱ Offre de lancement · Prix augmente très bientôt</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section style="background:var(--dark);padding:112px 0">
+  <div class="wrap-wide">
+    <div class="sh sh-center r">
+      <div class="sh-label">L'économie de l'attention</div>
+      <div class="sh-h">Instagram <em>domine</em><br>l'attention mondiale</div>
+      <div class="sh-body">La pub traditionnelle est morte. Les marques qui gagnent en 2026 capturent l'attention sur Instagram — vite, fort, régulièrement. Les agents IA sont la seule façon de tenir ce rythme.</div>
+    </div>
+    <div class="stats-grid r2">
+      <div class="stat-card">
+        <div class="stat-val">2Md</div>
+        <div class="stat-label">Utilisateurs actifs mensuels — la croissance la plus rapide de tous les réseaux</div>
+        <div class="stat-src">Statista 2026</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">90%</div>
+        <div class="stat-label">Des utilisateurs suivent au moins un compte business et achètent via Instagram</div>
+        <div class="stat-src">Mordor Intelligence</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">#1</div>
+        <div class="stat-label">Taux d'engagement — devant Facebook, TikTok et X combinés</div>
+        <div class="stat-src">Rival IQ 2026</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">2h+</div>
+        <div class="stat-label">Passées sur l'app chaque jour par l'utilisateur moyen dans le monde</div>
+        <div class="stat-src">DemandSage 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROBLEM -->
+<section>
+  <div class="wrap-wide">
+    <div class="sh sh-center r">
+      <div class="sh-label">Le vrai problème</div>
+      <div class="sh-h">Tu sais que tu dois poster.<br>Mais tu n'as <em>pas le temps.</em></div>
+      <div class="sh-body">La croissance Instagram demande 5 actions simultanées, constantes, cohérentes. Sans équipe ni budget, c'est impossible à tenir. Jusqu'à maintenant.</div>
+    </div>
+    <div class="prob-grid">
+      <div class="prob-item r">
+        <div class="prob-x">✗</div>
+        <div class="prob-title">Des outils éparpillés qui coûtent une fortune</div>
+        <div class="prob-body">ManyChat, Capcut, planificateurs, générateurs d'images... 300€/mois pour des apps qui ne se parlent pas et te font perdre 3h par jour.</div>
+      </div>
+      <div class="prob-item r">
+        <div class="prob-x">✗</div>
+        <div class="prob-title">Du contenu IA générique qui ne convertit pas</div>
+        <div class="prob-body">ChatGPT ne connaît pas ton business. Il produit du contenu banal qui sonne faux, performe mal, et ressemble à celui de tes concurrents.</div>
+      </div>
+      <div class="prob-item r">
+        <div class="prob-x">✗</div>
+        <div class="prob-title">Les bots blackhat qui détruisent ton compte</div>
+        <div class="prob-body">Auto-follow, faux abonnés, mass DMs... Instagram détecte tout. Shadowban, restriction, ou ban définitif. Le jeu n'en vaut pas la chandelle.</div>
+      </div>
+      <div class="prob-item r2">
+        <div class="prob-x">✗</div>
+        <div class="prob-title">Des DMs sans réponse qui brûlent tes leads</div>
+        <div class="prob-body">Un prospect t'écrit à 23h. Il n'a pas de réponse. Le lendemain il a acheté chez ton concurrent. Ça se passe tous les jours.</div>
+      </div>
+      <div class="prob-item r2">
+        <div class="prob-x">✗</div>
+        <div class="prob-title">Publier sans stratégie et rester invisible</div>
+        <div class="prob-body">Poster pour poster sans plan TOF/MOF/BOF, l'algorithme te punit. Zéro portée, zéro engagement, zéro croissance malgré des heures de travail.</div>
+      </div>
+      <div class="prob-item r2">
+        <div class="prob-x">✗</div>
+        <div class="prob-title">La concurrence qui automatise déjà tout</div>
+        <div class="prob-body">Pendant que tu fais tout manuellement, des concurrents utilisent l'IA pour publier 10x plus vite, 10x plus régulièrement. L'écart se creuse chaque jour.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section style="background:var(--dark)">
+  <div class="wrap-wide">
+    <div class="sol-box">
+      <div class="sol-glow"></div>
+      <div class="sol-grid">
+        <div class="r">
+          <div class="sh">
+            <div class="sh-label">La solution</div>
+            <div class="sh-h">Ton équipe Instagram IA<br>qui <em>connaît</em> ton business</div>
+            <div class="sh-body">GramGenies est la première suite d'agents IA approuvée Meta qui apprend réellement qui tu es, ce que tu vends, et comment tu parles — puis automatise ta croissance en toute sécurité.</div>
+          </div>
+          <a href="https://www.lesgrowthhackers.com/gramgenies-bc" class="btn btn-gold" style="opacity:1;animation:none">Accéder maintenant <span class="arr">→</span></a>
+        </div>
+        <div class="sol-feats r2">
+          <div class="sol-feat">
+            <div class="sol-feat-icon">🧠</div>
+            <div>
+              <div class="sol-feat-title">Auto-apprentissage profond sur ton business</div>
+              <div class="sol-feat-body">Importe tes URLs, PDFs, descriptions. GramGenies crée une couche d'intelligence privée. Chaque output est 100% spécifique à ta marque.</div>
+            </div>
+          </div>
+          <div class="sol-feat">
+            <div class="sol-feat-icon">🛡️</div>
+            <div>
+              <div class="sol-feat-title">100% conforme Meta — zéro risque de ban</div>
+              <div class="sol-feat-body">Aucun bot, aucun faux abonné, aucune automatisation interdite. Croissance propre, durable, et protégée contre le shadowban.</div>
+            </div>
+          </div>
+          <div class="sol-feat">
+            <div class="sol-feat-icon">⚡</div>
+            <div>
+              <div class="sol-feat-title">6 agents spécialisés · 1 seul outil · 1 seul prix</div>
+              <div class="sol-feat-body">DM, abonnés, Reels, contenu, tendances, et 30+ Génies clé en main. Tout ce dont tu as besoin pour dominer Instagram, sans abonnement.</div>
+            </div>
+          </div>
+          <div class="sol-feat">
+            <div class="sol-feat-icon">💼</div>
+            <div>
+              <div class="sol-feat-title">Droits commerciaux inclus dès l'accès</div>
+              <div class="sol-feat-body">Utilise GramGenies pour tes clients et facture jusqu'à 20 000€/mois. Tu gardes 100% des revenus. Aucune commission.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GENIES -->
+<section id="genies">
+  <div class="wrap-wide">
+    <div class="genies-header">
+      <div class="r">
+        <div class="sh">
+          <div class="sh-label">Les 6 Génies IA</div>
+          <div class="sh-h">Ton équipe complète.<br><em>Disponible à vie.</em></div>
+          <div class="sh-body">Chaque Génie est spécialisé dans une dimension de ta croissance. Entraîné sur ton business, il sait exactement qui cibler, quoi créer et comment vendre.</div>
+        </div>
+      </div>
+      <div class="genies-stats r2">
+        <div class="genie-stat">
+          <div class="genie-stat-num">6</div>
+          <div class="genie-stat-label">Agents IA spécialisés<br>dans ta suite complète</div>
+        </div>
+        <div class="genie-stat">
+          <div class="genie-stat-num">30+</div>
+          <div class="genie-stat-label">Génies clé en main<br>prêts à l'emploi immédiat</div>
+        </div>
+        <div class="genie-stat">
+          <div class="genie-stat-num">24/7</div>
+          <div class="genie-stat-label">Travaillent pour toi<br>pendant que tu dors</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="genies-grid">
+      <div class="genie-card r">
+        <div class="gc-num">01</div>
+        <div class="gc-tag">Génie #1</div>
+        <span class="gc-icon">💬</span>
+        <div class="gc-name">Génie DM & Messagerie IA</div>
+        <div class="gc-desc">Il répond à tes DMs dans ton style exact, 24h/24. Convertit les curieux en clients sans que tu lèves le petit doigt.</div>
+        <div class="gc-points">
+          <div class="gc-point">Répond aux mots déclencheurs "OUI", "INFO", "PRIX"</div>
+          <div class="gc-point">Conversations naturelles grâce à l'IA contextuelle</div>
+          <div class="gc-point">Gère commentaires et inbox à grande échelle</div>
+          <div class="gc-point">Envoie automatiquement liens, offres et ressources</div>
+        </div>
+      </div>
+      <div class="genie-card r">
+        <div class="gc-num">02</div>
+        <div class="gc-tag">Génie #2</div>
+        <span class="gc-icon">👥</span>
+        <div class="gc-name">Génie Auto-Abonnés</div>
+        <div class="gc-desc">Attire chaque jour de vrais abonnés ciblés — ceux qui interagissent et achètent. Sans bots, sans shadowban.</div>
+        <div class="gc-points">
+          <div class="gc-point">Identifie les profils qui vont acheter chez toi</div>
+          <div class="gc-point">Micro-tâches quotidiennes claires et efficaces</div>
+          <div class="gc-point">Croissance propre et régulière, conforme Meta</div>
+          <div class="gc-point">Taux d'engagement maintenu à son maximum</div>
+        </div>
+      </div>
+      <div class="genie-card r">
+        <div class="gc-num">03</div>
+        <div class="gc-tag">Génie #3</div>
+        <span class="gc-icon">🎬</span>
+        <div class="gc-name">Génie Reels Viraux</div>
+        <div class="gc-desc">Génère tes Reels avec script, voix IA, visuels et sous-titres selon ton stade de croissance exact.</div>
+        <div class="gc-points">
+          <div class="gc-point">Reels TOF ultra-viraux pour attirer l'attention</div>
+          <div class="gc-point">Reels MOF éducatifs pour instaurer la confiance</div>
+          <div class="gc-point">Reels BOF avec CTA pour générer des ventes directes</div>
+          <div class="gc-point">Voix ultra-réalistes, avatars IA, sous-titres auto</div>
+        </div>
+      </div>
+      <div class="genie-card r2">
+        <div class="gc-num">04</div>
+        <div class="gc-tag">Génie #4</div>
+        <span class="gc-icon">📅</span>
+        <div class="gc-name">Génie Planificateur & Publieur</div>
+        <div class="gc-desc">Génère un calendrier complet de 30 jours, crée tes visuels et programme la publication directement sur Instagram.</div>
+        <div class="gc-points">
+          <div class="gc-point">Posts, carrousels, citations, captures X et Reddit</div>
+          <div class="gc-point">Éditeur drag-and-drop intégré, zéro outil externe</div>
+          <div class="gc-point">Programmation native directement sur Instagram</div>
+          <div class="gc-point">Images IA générées depuis tes prompts de marque</div>
+        </div>
+      </div>
+      <div class="genie-card r2">
+        <div class="gc-num">05</div>
+        <div class="gc-tag">Génie #5</div>
+        <span class="gc-icon">🔥</span>
+        <div class="gc-name">Génie Tendances & Viralité</div>
+        <div class="gc-desc">Scanne Instagram en continu pour détecter les tendances de ta niche avant tout le monde et aligner ton contenu sur l'algorithme.</div>
+        <div class="gc-points">
+          <div class="gc-point">Idées de contenu tendance dans ta niche en temps réel</div>
+          <div class="gc-point">Hashtags performants et clusters d'engagement sûrs</div>
+          <div class="gc-point">Posts et vidéos top performers à modéliser</div>
+          <div class="gc-point">Optimisé pour l'algorithme Andromeda de Meta</div>
+        </div>
+      </div>
+      <div class="genie-card r2">
+        <div class="gc-num">06</div>
+        <div class="gc-tag">Génie #6</div>
+        <span class="gc-icon">🎯</span>
+        <div class="gc-name">30+ Génies Clé En Main</div>
+        <div class="gc-desc">Des Génies déjà entraînés sur les niches les plus rentables, avec des produits affiliés à 50% de commission intégrés. Business prêt dès le premier jour.</div>
+        <div class="gc-points">
+          <div class="gc-point">Fitness, finance, recettes, séduction, tech, et plus</div>
+          <div class="gc-point">Voix unique et non-générique — rien à voir avec ChatGPT</div>
+          <div class="gc-point">Produits affiliés prouvés, faciles à rejoindre</div>
+          <div class="gc-point">Zéro configuration — tu télécharges et tu publies</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section style="background:var(--dark)">
+  <div class="wrap">
+    <div class="sh sh-center r">
+      <div class="sh-label">Comment ça marche</div>
+      <div class="sh-h">De zéro à un Instagram<br>qui <em>croît seul</em></div>
+      <div class="sh-body">4 étapes. Pas de courbe d'apprentissage. Pas de compétence technique requise. Si tu sais utiliser un smartphone, tu peux faire tourner GramGenies.</div>
+    </div>
+    <div class="hiw-steps">
+      <div class="hiw-step r">
+        <div class="hiw-step-line"></div>
+        <div class="hiw-left"><div class="hiw-num">1</div></div>
+        <div class="hiw-right">
+          <div class="hiw-tag">Étape 1 · Jour 1 · 15 minutes</div>
+          <div class="hiw-title">Tu entraînes tes Génies sur ton business</div>
+          <div class="hiw-body">Tu fournis la matière première : URLs, PDFs, descriptions de produits, mots-clés, ton de voix. GramGenies crée ta couche d'intelligence privée. À partir de là, chaque output est 100% toi — jamais générique.</div>
+          <div class="hiw-bullets">
+            <div class="hiw-bullet">Importe tes PDFs, pages web, documents Word</div>
+            <div class="hiw-bullet">Renseigne ton audience, tes mots-clés, ton style</div>
+            <div class="hiw-bullet">Ou utilise directement un Génie clé en main</div>
+          </div>
+          <div class="hiw-badge">⏱ Configuration complète en 15 minutes</div>
+        </div>
+      </div>
+      <div class="hiw-step r">
+        <div class="hiw-step-line"></div>
+        <div class="hiw-left"><div class="hiw-num">2</div></div>
+        <div class="hiw-right">
+          <div class="hiw-tag">Étape 2 · Immédiat · Dès le Jour 1</div>
+          <div class="hiw-title">Le Génie DM commence à vendre pour toi</div>
+          <div class="hiw-body">Active ton Génie DM. Il répond à chaque message dans ton style, gère les mots déclencheurs, qualifie les prospects et envoie tes offres. Tu génères des revenus sans jamais ouvrir l'app.</div>
+          <div class="hiw-bullets">
+            <div class="hiw-bullet">Configure tes flux de réponse en quelques clics</div>
+            <div class="hiw-bullet">Personnalise les messages selon ton offre exacte</div>
+            <div class="hiw-bullet">Active le mode "support humain 24h/24" automatique</div>
+          </div>
+          <div class="hiw-badge">💰 Premiers revenus possibles dès le Jour 1</div>
+        </div>
+      </div>
+      <div class="hiw-step r">
+        <div class="hiw-step-line"></div>
+        <div class="hiw-left"><div class="hiw-num">3</div></div>
+        <div class="hiw-right">
+          <div class="hiw-tag">Étape 3 · Semaine 1</div>
+          <div class="hiw-title">Tes Reels sont créés, ta croissance démarre</div>
+          <div class="hiw-body">Entre un mot-clé, choisis ton stade de croissance (TOF/MOF/BOF) et GramGenies génère tes Reels complets : script, voix, visuels, sous-titres. En parallèle, le Génie Auto-Abonnés commence à attirer les bons profils chaque jour.</div>
+          <div class="hiw-bullets">
+            <div class="hiw-bullet">Reels TOF viraux pour la découverte massive</div>
+            <div class="hiw-bullet">Reels MOF éducatifs pour construire la confiance</div>
+            <div class="hiw-bullet">Reels BOF avec CTA direct pour les ventes</div>
+          </div>
+          <div class="hiw-badge">📈 Premiers vrais abonnés ciblés dès la semaine 1</div>
+        </div>
+      </div>
+      <div class="hiw-step r">
+        <div class="hiw-left"><div class="hiw-num">4</div></div>
+        <div class="hiw-right">
+          <div class="hiw-tag">Étape 4 · En continu · Automatique</div>
+          <div class="hiw-title">Tu planifies, tu publies, tu laisses tourner</div>
+          <div class="hiw-body">Génère un mois de contenu en quelques minutes. Programme tout. Le Génie Tendances surveille l'algorithme pendant que tu dors. Ton Instagram tourne en pilote automatique — pendant que toi, tu gères ton business.</div>
+          <div class="hiw-bullets">
+            <div class="hiw-bullet">Calendrier 30 jours généré automatiquement</div>
+            <div class="hiw-bullet">Programmation native sur Instagram sans outil tiers</div>
+            <div class="hiw-bullet">Détection de tendances et hashtags en temps réel</div>
+          </div>
+          <div class="hiw-badge">🔄 Ton Instagram tourne 24h/24, 7j/7</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENT TYPES -->
+<section>
+  <div class="wrap-wide">
+    <div class="sh sh-center r">
+      <div class="sh-label">Ce que GramGenies crée pour toi</div>
+      <div class="sh-h">Tout le contenu dont tu as besoin,<br><em>en quelques secondes</em></div>
+    </div>
+    <div class="ct-grid">
+      <div class="ct-item r"><span class="ct-emoji">🎬</span><div class="ct-name">Reels ultra-viraux</div></div>
+      <div class="ct-item r"><span class="ct-emoji">📚</span><div class="ct-name">Vidéos éducatives</div></div>
+      <div class="ct-item r"><span class="ct-emoji">🎯</span><div class="ct-name">Vidéos CTA ventes</div></div>
+      <div class="ct-item r"><span class="ct-emoji">🖼️</span><div class="ct-name">Posts Instagram</div></div>
+      <div class="ct-item r2"><span class="ct-emoji">📊</span><div class="ct-name">Carrousels</div></div>
+      <div class="ct-item r2"><span class="ct-emoji">💬</span><div class="ct-name">Citations virales</div></div>
+      <div class="ct-item r2"><span class="ct-emoji">🐦</span><div class="ct-name">Posts style X</div></div>
+      <div class="ct-item r2"><span class="ct-emoji">📍</span><div class="ct-name">Posts style Reddit</div></div>
+      <div class="ct-item r3"><span class="ct-emoji">📧</span><div class="ct-name">Captures email</div></div>
+      <div class="ct-item r3"><span class="ct-emoji">🎙️</span><div class="ct-name">Clips podcast</div></div>
+      <div class="ct-item r3"><span class="ct-emoji">📈</span><div class="ct-name">Infographies</div></div>
+      <div class="ct-item r3"><span class="ct-emoji">🎪</span><div class="ct-name">Pubs conversion</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SUCCESS STORIES -->
+<section style="background:var(--dark)">
+  <div class="wrap-wide">
+    <div class="sh sh-center r">
+      <div class="sh-label">Preuve sociale</div>
+      <div class="sh-h">Ils ont commencé de zéro.<br><em>Regarde où ils en sont.</em></div>
+      <div class="sh-body">Ces résultats ont été obtenus grâce à Instagram et des outils IA. GramGenies automatise exactement les stratégies qu'ils ont utilisées — en mieux.</div>
+    </div>
+    <div class="stories-grid">
+      <div class="story r">
+        <div class="story-amount">1M$</div>
+        <div class="story-period">Patrimoine net bâti</div>
+        <div class="story-desc">Licenciée de son poste d'ingénieure à 100k$, elle a créé un compte finance faceless. 145k abonnés et un million de patrimoine net en 2 ans.</div>
+        <div class="story-tag">Finance · Faceless</div>
+      </div>
+      <div class="story r">
+        <div class="story-amount">70k$/mo</div>
+        <div class="story-period">Revenus mensuels</div>
+        <div class="story-desc">200k abonnés avec des contenus de psychologie positive couplés au dropshipping. Invités au SharkTank. Partis de rien.</div>
+        <div class="story-tag">Lifestyle · Dropshipping</div>
+      </div>
+      <div class="story r">
+        <div class="story-amount">10k$/mo</div>
+        <div class="story-period">Passif mensuel</div>
+        <div class="story-desc">100k abonnés uniquement avec des actualités tech. Compte entièrement faceless, entièrement automatisé. Zéro visage, zéro effort quotidien.</div>
+        <div class="story-tag">Tech · Faceless</div>
+      </div>
+      <div class="story r">
+        <div class="story-amount">17k$/mo</div>
+        <div class="story-period">Revenus mensuels</div>
+        <div class="story-desc">Des vidéos motivationnelles 100% faceless. Zéro produit propre, zéro visage — juste du contenu régulier et une bonne stratégie d'affiliation.</div>
+        <div class="story-tag">Motivation · Affiliation</div>
+      </div>
+    </div>
+    <div class="stories-big" style="margin-top:10px">
+      <div class="story-big r">
+        <div class="story-big-amount">35k$/mo</div>
+        <div class="story-big-label">Agence Instagram — couple sans expérience préalable</div>
+        <div class="story-big-desc">Chris et Camila ont détecté l'opportunité agence et ont commencé à créer posts et publicités pour des clients locaux. 400k de revenus en un an, depuis leur salon.</div>
+      </div>
+      <div class="story-big r2">
+        <div class="story-big-amount">1M$/an</div>
+        <div class="story-big-label">Business à 7 chiffres en aidant de petits créateurs</div>
+        <div class="story-big-desc">Olga a transformé sa passion pour Instagram en une agence rentable et agréable. Elle aide les entrepreneurs à attirer les bons abonnés — et se rémunère en conséquence.</div>
+      </div>
+      <div class="story-big r3">
+        <div class="story-big-amount">20k$/mo</div>
+        <div class="story-big-label">De frustrée à solopreneur avec une agence florissante</div>
+        <div class="story-big-desc">Kelcy enchaînée à un emploi mal payé. Elle a découvert les services Instagram sans connaître le marketing. Elle gagne maintenant 20k$/mois seule, depuis chez elle.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="wrap-wide">
+    <div class="sh sh-center r">
+      <div class="sh-label">Ils utilisent GramGenies</div>
+      <div class="sh-h">Leurs mots, pas les nôtres.<br><em>Leurs résultats, pas les nôtres.</em></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi testi-feat r">
+        <div class="testi-open">"</div>
+        <div>
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-quote">GramGenies fonctionne exactement comme décrit et va nous faire économiser une somme folle cette année. Nous payions des montants ridicules chaque mois pour des outils vidéo IA, des messageries, des planificateurs... Concrètement, nous économisons environ 25 000$ par an maintenant. C'est la meilleure décision qu'on ait prise.</div>
+        </div>
+        <div>
+          <div class="testi-author">Edith T.</div>
+          <div class="testi-role">Entrepreneuse e-commerce · Business en ligne</div>
+        </div>
+      </div>
+      <div class="testi r">
+        <div class="testi-open">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">Plus de 4 000$ générés grâce à GramGenies. Une fois les Génies entraînés sur mon offre, ils créent les vidéos, gèrent les DMs et répondent aux questions mieux que moi.</div>
+        <div class="testi-author">Yvette H.</div>
+        <div class="testi-role">Marketing d'affiliation · Business en parallèle</div>
+      </div>
+      <div class="testi r">
+        <div class="testi-open">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">10 000$ ce mois-ci pour la première fois. Mon business bien-être est passé de bloqué à explosif. Les Génies créent des Reels engageants et répondent aux DMs comme un vrai expert.</div>
+        <div class="testi-author">Jennifer P.</div>
+        <div class="testi-role">Affiliation bien-être · Instagram faceless</div>
+      </div>
+      <div class="testi r2">
+        <div class="testi-open">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">J'avais arrêté d'acheter des outils IA parce que tout était surestimé. GramGenies est différent. Le contenu est engageant, dans la ligne de la marque, et il convertit vraiment.</div>
+        <div class="testi-author">Ana M.</div>
+        <div class="testi-role">Marketeuse indépendante · Agence digitale</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VS TABLE -->
+<section style="background:var(--dark)">
+  <div class="wrap">
+    <div class="sh sh-center r">
+      <div class="sh-label">Comparaison honnête</div>
+      <div class="sh-h">GramGenies vs<br><em>tout le reste</em></div>
+    </div>
+    <div class="vs-box r">
+      <div class="vs-head">
+        <div class="vs-head-cell">Fonctionnalité</div>
+        <div class="vs-head-cell">Apps classiques</div>
+        <div class="vs-head-cell">GramGenies ✦</div>
+      </div>
+      <div class="vs-row"><div class="vs-cell">Entraîné sur ton business</div><div class="vs-cell"><span class="vs-no">✗</span> Générique</div><div class="vs-cell"><span class="vs-yes">✓</span> 100% personnalisé</div></div>
+      <div class="vs-row"><div class="vs-cell">Création de Reels IA</div><div class="vs-cell"><span class="vs-no">✗</span> Outil séparé payant</div><div class="vs-cell"><span class="vs-yes">✓</span> Intégré nativement</div></div>
+      <div class="vs-row"><div class="vs-cell">Automatisation DM</div><div class="vs-cell"><span class="vs-no">✗</span> ManyChat 50$/mois</div><div class="vs-cell"><span class="vs-yes">✓</span> Inclus, illimité</div></div>
+      <div class="vs-row"><div class="vs-cell">Croissance abonnés</div><div class="vs-cell"><span class="vs-no">✗</span> Bots risqués</div><div class="vs-cell"><span class="vs-yes">✓</span> Conforme CGU, sûr</div></div>
+      <div class="vs-row"><div class="vs-cell">Planificateur de contenu</div><div class="vs-cell"><span class="vs-no">✗</span> Outil tiers payant</div><div class="vs-cell"><span class="vs-yes">✓</span> 30 jours automatique</div></div>
+      <div class="vs-row"><div class="vs-cell">Détection de tendances</div><div class="vs-cell"><span class="vs-no">✗</span> Manuel, chronophage</div><div class="vs-cell"><span class="vs-yes">✓</span> En continu, temps réel</div></div>
+      <div class="vs-row"><div class="vs-cell">Droits commerciaux agence</div><div class="vs-cell"><span class="vs-no">✗</span> Non inclus</div><div class="vs-cell"><span class="vs-yes">✓</span> Inclus dès aujourd'hui</div></div>
+      <div class="vs-row"><div class="vs-cell">Frais mensuels</div><div class="vs-cell"><span class="vs-no">✗</span> 200€–500€/mois</div><div class="vs-cell"><span class="vs-yes">✓</span> Zéro — paiement unique</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OPPORTUNITY -->
+<section>
+  <div class="wrap-wide">
+    <div class="opp-split">
+      <div class="r">
+        <div class="sh">
+          <div class="sh-label">L'opportunité business</div>
+          <div class="sh-h">La demande est <em>immense.</em><br>Et non satisfaite.</div>
+          <div class="sh-body">Chaque business doit aujourd'hui être présent sur Instagram. Des centaines de milliers d'entreprises cherchent désespérément de l'aide — et paieront volontiers 1 000€ à 20 000€/mois pour ça.</div>
+        </div>
+        <div class="opp-jobs">
+          <div class="opp-job"><div class="opp-job-q">"instagram-marketing" sur Upwork</div><div class="opp-job-n">7 069</div></div>
+          <div class="opp-job"><div class="opp-job-q">"instagram-reels" sur Upwork</div><div class="opp-job-n">5 341</div></div>
+          <div class="opp-job"><div class="opp-job-q">"social-media-designer" sur Upwork</div><div class="opp-job-n">5 422</div></div>
+          <div class="opp-job"><div class="opp-job-q">"instagram-posts" sur Upwork</div><div class="opp-job-n">5 096</div></div>
+        </div>
+      </div>
+      <div class="opp-cases r2">
+        <div class="opp-case">
+          <div class="opp-case-icon">📱</div>
+          <div>
+            <div class="opp-case-title">Ton propre compte Instagram</div>
+            <div class="opp-case-body">Crée un compte faceless dans une niche rentable. Monétise avec l'affiliation, le dropshipping, les partenariats de marques ou tes propres produits numériques.</div>
+            <div class="opp-case-earn">5k€ – 50k€ / mois</div>
+          </div>
+        </div>
+        <div class="opp-case">
+          <div class="opp-case-icon">🏢</div>
+          <div>
+            <div class="opp-case-title">Agence Instagram agentique</div>
+            <div class="opp-case-body">Gère les comptes Instagram de clients locaux ou en ligne grâce à tes Génies. Quelques clients suffisent pour atteindre six chiffres par an — depuis ton canapé.</div>
+            <div class="opp-case-earn">1k€ – 20k€ par client / mois</div>
+          </div>
+        </div>
+        <div class="opp-case">
+          <div class="opp-case-icon">🔄</div>
+          <div>
+            <div class="opp-case-title">Location de chaînes Instagram</div>
+            <div class="opp-case-body">Crée des chaînes de niche avec tes Génies et loue les emplacements à des annonceurs ou des businesses locaux contre des frais mensuels récurrents.</div>
+            <div class="opp-case-earn">500€ – 10k€ par chaîne / mois</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RIGHTS -->
+<section style="background:var(--dark)">
+  <div class="wrap-wide">
+    <div class="rights-grid">
+      <div class="r">
+        <div class="sh">
+          <div class="sh-label">Droits commerciaux</div>
+          <div class="sh-h">Lance ton agence Instagram<br><em>agentique dès aujourd'hui</em></div>
+          <div class="sh-body">Avec les droits commerciaux inclus dans ton accès, tu peux utiliser GramGenies pour tes clients — et facturer tes services au prix du marché. Tu gardes 100% des revenus.</div>
+        </div>
+        <div class="rights-models">
+          <div class="rights-model">
+            <div class="rights-model-icon">📦</div>
+            <div>
+              <div class="rights-model-title">Posts à l'unité ou en pack</div>
+              <div class="rights-model-body">Vends des posts, Reels et carrousels créés par tes Génies. Les clients paient à l'unité ou en abonnement mensuel.</div>
+              <div class="rights-model-earn">200€ – 2 000€ / pack</div>
+            </div>
+          </div>
+          <div class="rights-model">
+            <div class="rights-model-icon">🤝</div>
+            <div>
+              <div class="rights-model-title">Gestion de compte mensuelle</div>
+              <div class="rights-model-body">Gère le compte Instagram d'un client de A à Z : contenu, abonnés, DMs. Facturé en retainer mensuel récurrent.</div>
+              <div class="rights-model-earn">1 000€ – 20 000€ / mois</div>
+            </div>
+          </div>
+          <div class="rights-model">
+            <div class="rights-model-icon">📡</div>
+            <div>
+              <div class="rights-model-title">Location de chaîne de niche</div>
+              <div class="rights-model-body">Crée une chaîne avec tes Génies et loue les posts sponsorisés à des annonceurs chaque semaine.</div>
+              <div class="rights-model-earn">500€ – 10 000€ / mois</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="rights-visual r2">
+        <div class="rights-big">100%</div>
+        <div class="rights-sub">des bénéfices sont pour toi</div>
+        <div class="rights-note">GramGenies te donne les outils et les droits.<br>Tu gardes l'intégralité des revenus générés.<br><span style="color:var(--gold-b);font-weight:700">Aucune commission. Jamais.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="sh sh-center r">
+      <div class="sh-label">Questions fréquentes</div>
+      <div class="sh-h">Tout ce que tu<br>veux <em>savoir</em></div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">GramGenies est-il vraiment approuvé par Meta et conforme aux CGU Instagram ?<div class="faq-icon">+</div></button>
+        <div class="faq-a">Oui. GramGenies n'utilise aucun bot, aucun faux abonné et aucune automatisation interdite par Instagram. Toutes les fonctionnalités de croissance reposent sur des actions légitimes et conformes aux Conditions Générales de Meta. Tu croîs vite, proprement, sans risque de ban.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Ai-je besoin de compétences techniques pour utiliser GramGenies ?<div class="faq-icon">+</div></button>
+        <div class="faq-a">Aucune. GramGenies est conçu pour des débutants complets. L'interface est intuitive, tout est guidé pas à pas, et la formation intégrée t'accompagne à chaque étape. Si tu sais utiliser un smartphone, tu peux faire tourner GramGenies aujourd'hui.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Est-ce que je dois déjà avoir un compte Instagram avec des abonnés ?<div class="faq-icon">+</div></button>
+        <div class="faq-a">Non. GramGenies fonctionne aussi bien pour un compte à 0 abonné que pour un compte existant. Le Génie Auto-Abonnés est conçu pour démarrer de zéro : il attire les premiers abonnés de façon propre, régulière, et durable.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Est-ce que je dois montrer mon visage dans les vidéos ?<div class="faq-icon">+</div></button>
+        <div class="faq-a">Jamais si tu ne le souhaites pas. GramGenies est conçu pour les comptes "faceless". Les Reels utilisent des avatars IA, des voix ultra-réalistes et des visuels générés par l'IA. Tu ne dois jamais apparaître à l'écran.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">À quoi servent les droits commerciaux inclus ?<div class="faq-icon">+</div></button>
+        <div class="faq-a">Avec les droits commerciaux, tu peux utiliser GramGenies pour gérer les comptes Instagram de tes clients, créer du contenu pour d'autres entreprises et facturer ce service. Tu construis une agence Instagram agentique entière avec un seul outil — et tu gardes 100% des revenus. Zéro commission prélevée.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Pourquoi paiement unique ? Il n'y aura pas d'abonnement ?<div class="faq-icon">+</div></button>
+        <div class="faq-a">C'est une offre de lancement exclusive. Plutôt que de payer 200€ à 500€/mois pour plusieurs outils séparés, tu accèdes à vie à GramGenies pour un investissement unique. Cette offre est disponible pendant le lancement uniquement — le modèle d'abonnement sera activé ensuite à plein tarif.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Combien de temps avant de voir des résultats concrets ?<div class="faq-icon">+</div></button>
+        <div class="faq-a">Le Génie DM peut générer ses premiers résultats dès le Jour 1. La croissance d'abonnés ciblés commence dans la première semaine. Les Reels et le contenu commencent à performer dès la première publication. Les résultats complets varient selon ta niche, ton offre et ton engagement — mais les bases sont actives dès les premières heures.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="text-align:center;padding:120px 0">
+  <div class="wrap">
+    <div class="sh sh-center r">
+      <div class="sh-label">Tarif de lancement</div>
+      <div class="sh-h">Un seul investissement.<br><em>Zéro frais mensuels.</em></div>
+      <div class="sh-body">Accède à la suite complète de 6 Génies IA + droits commerciaux — pour moins que le prix d'un seul mois de ManyChat.</div>
+    </div>
+    <div class="pricing-box r">
+      <div class="pricing-glow"></div>
+      <div class="pricing-inner">
+        <div class="pricing-badge">⚡ Offre de lancement — Prix augmente bientôt</div>
+        <div class="pricing-was">Valeur réelle : 997€ / an en abonnement</div>
+        <div class="pricing-amount">19€</div>
+        <div class="pricing-once">Paiement unique · Accès à vie · Zéro frais caché</div>
+        <div class="pricing-list">
+          <div class="pl-item"><div class="pl-check">✓</div>Génie DM & Messagerie IA (valeur : ManyChat 50$/mois)</div>
+          <div class="pl-item"><div class="pl-check">✓</div>Génie Auto-Abonnés 100% conforme Meta</div>
+          <div class="pl-item"><div class="pl-check">✓</div>Génie Reels Viraux + éditeur vidéo cloud complet</div>
+          <div class="pl-item"><div class="pl-check">✓</div>Génie Planificateur & Publieur 30 jours</div>
+          <div class="pl-item"><div class="pl-check">✓</div>Génie Tendances & Hashtags Andromeda</div>
+          <div class="pl-item"><div class="pl-check">✓</div>30+ Génies clé en main (niches + affiliés 50%)</div>
+          <div class="pl-item"><div class="pl-check">✓</div>Droits commerciaux complets inclus</div>
+          <div class="pl-item"><div class="pl-check">✓</div>Formation intégrée dans l'application</div>
+          <div class="pl-item"><div class="pl-check">✓</div>Support 24h/24, 7j/7</div>
+          <div class="pl-item"><div class="pl-check">✓</div>Toutes les mises à jour incluses à vie</div>
+        </div>
+        <a href="https://www.lesgrowthhackers.com/gramgenies-bc" class="btn btn-gold" style="display:block;text-align:center;opacity:1;animation:none;margin-bottom:20px">Accéder à GramGenies maintenant <span class="arr">→</span></a>
+        <div class="pricing-security">🔒 Paiement 100% sécurisé · Accès immédiat après paiement</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="final-cta-orb"></div>
+  <div class="wrap r">
+    <div class="final-cta-title">Ton Instagram peut<br><em>travailler</em><br>pour toi.</div>
+    <div class="final-cta-sub">L'attention est la nouvelle monnaie. GramGenies est ton équipe complète pour la capturer, la convertir et la monétiser — automatiquement, pendant que tu fais autre chose.</div>
+    <a href="https://www.lesgrowthhackers.com/gramgenies-bc" class="btn btn-gold" style="opacity:1;animation:none">Commencer maintenant — 19€ unique <span class="arr">→</span></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <span class="footer-logo">GramGenies</span>
+    <div class="footer-links">
+      <a href="#" class="footer-link">Politique de confidentialité</a>
+      <a href="#" class="footer-link">Conditions d'utilisation</a>
+      <a href="#" class="footer-link">Support</a>
+      <a href="#" class="footer-link">Affiliés</a>
+    </div>
+    <div class="footer-copy">
+      © 2026 GramGenies · Les 1ers Agents Instagram IA Auto-Apprenants · Approuvés par Meta<br>
+      Les résultats présentés sont des exemples réels et ne sont pas représentatifs des résultats moyens. Les performances individuelles varient selon l'effort, la niche et le marché.
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY -->
+<div id="sticky">
+  <div class="sticky-left">
+    <strong>GramGenies — 6 Agents IA Instagram</strong>
+    Offre de lancement · Paiement unique · Accès à vie
+  </div>
+  <a href="https://www.lesgrowthhackers.com/gramgenies-bc" class="sticky-btn">Accéder — 19€ unique →</a>
+</div>
+
+<script>
+// REVEAL
+const els=document.querySelectorAll('.r,.r2,.r3');
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:0.07});
+els.forEach(el=>io.observe(el));
+
+// STICKY
+const sticky=document.getElementById('sticky');
+window.addEventListener('scroll',()=>{sticky.classList.toggle('show',window.scrollY>500)},{passive:true});
+
+// FAQ
+function toggleFaq(btn){
+  const item=btn.parentElement;
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(el=>el.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+
+// YOUTUBE LAZY
+function loadYT(){
+  const f=document.getElementById('yt-facade');
+  const i=document.getElementById('yt-frame');
+  if(f&&i){f.style.display='none';i.src='https://www.youtube.com/embed/Gm_2HI0Ouls?autoplay=1&rel=0';i.style.display='block'}
+}
+</script>
+</body>
+</html>
